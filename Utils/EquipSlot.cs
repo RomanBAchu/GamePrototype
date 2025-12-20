@@ -3,6 +3,10 @@
     public enum EquipSlot
     {
         Weapon,
-        Armour
+        Armour,
+        RangeWeapon,  // вариант из задания
+        Helmet        // второй вариант из задания
     }
+
+
 }

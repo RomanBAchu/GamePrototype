@@ -9,9 +9,15 @@ namespace GamePrototype.Utils
         public static Unit CreatePlayer(string name)
         {
             var player = new Player(name, 30, 30, 6);
-            player.AddItemToInventory(new Weapon(10, 15, "Sword"));
-            player.AddItemToInventory(new Armour(10, 15, "Armour"));
-            player.AddItemToInventory(new HealthPotion("Potion"));
+
+            // Поменял порядок параметров: id, name, damage, durability
+            player.AddItemToInventory(new Weapon(1, "Sword", 15, 50));
+
+            // И тут поменял очередь
+            player.AddItemToInventory(new Armour(2, "Armour", 10, 40));
+
+            player.AddItemToInventory(new HealthPotion(2, "Potion"));
+
             return player;
         }
 

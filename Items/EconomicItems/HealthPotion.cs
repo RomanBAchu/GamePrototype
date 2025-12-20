@@ -5,7 +5,7 @@
         public uint HealthRestore => 7;
         public override bool Stackable => false;
 
-        public HealthPotion(string name) : base(name)
+        public HealthPotion(uint id, string name) : base(id, name)
         {
         }      
     }

@@ -8,6 +8,10 @@
 
         public string Name { get; }
 
+
+        public uint Id { get; protected set; }
+
+
         protected Item(string name)
         {
             Name = name;

@@ -1,13 +1,18 @@
-﻿using GamePrototype.Utils;
+﻿using GamePrototype.Items.EquipItems;
+using GamePrototype.Utils;
 
-namespace GamePrototype.Items.EquipItems
+public class Armour : EquipItem // Убрал силед
 {
-    public sealed class Armour : EquipItem
+    public int Defence { get; }
+
+
+    // Конструктор с id, name, defence, durability
+    public Armour(uint id, string name, int defence, uint durability)
+        : base(durability, name)
     {
-        public Armour(uint defence, uint durability, string name) : base(durability, name) => Defence = defence;
-
-        public uint Defence { get; }
-
-        public override EquipSlot Slot => EquipSlot.Armour;
+        Defence = defence;
+        Id = id;
     }
+
+    public override EquipSlot Slot => EquipSlot.Armour;
 }

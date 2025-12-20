@@ -1,13 +1,18 @@
-﻿using GamePrototype.Utils;
+﻿using GamePrototype.Items.EquipItems;
+using GamePrototype.Utils;
 
-namespace GamePrototype.Items.EquipItems
+public class Weapon : EquipItem // Пришлось убрать что б дать доступ для новых оружий
 {
-    public sealed class Weapon : EquipItem
+    public uint Damage { get; }
+
+
+    // Конструктор с id, name, damage, durability
+    public Weapon(uint id, string name, uint damage, uint durability)
+        : base(durability, name)  
     {
-        public Weapon(uint damage, uint durability, string name) : base(durability, name) => Damage = damage;
-
-        public uint Damage { get; }
-
-        public override EquipSlot Slot => EquipSlot.Weapon;
+        Damage = damage;
+        Id = id;
     }
+
+    public override EquipSlot Slot => EquipSlot.Weapon;
 }
